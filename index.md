@@ -67,7 +67,15 @@ layout: null
 <script>
 function tick() {
   document.getElementById('clock').textContent =
-    new Date().toLocaleString('zh-CN', { hour12: false, weekday: 'long'});
+    new Date().toLocaleString(undefined, { 
+    hour12: false, 
+    weekday: 'long',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'});
 }
 tick();
 setInterval(tick, 1000);
