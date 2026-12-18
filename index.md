@@ -70,7 +70,7 @@ let basePerf = null;
 
 function tick() {
   if (baseTime === null || basePerf === null) {
-    document.getElementById('clock').textContent = "同步网络时间中...";
+    document.getElementById('clock').textContent = "Loading...";
     return;
   }
   const nowMs = baseTime + (performance.now() - basePerf);
