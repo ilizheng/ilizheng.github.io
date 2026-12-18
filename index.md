@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: null
 ---
 
 <p id="clock">加载中…</p>
