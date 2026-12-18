@@ -5,7 +5,7 @@ layout: null
 <!-- 添加显示当前时间代码时添加了上述开头，必须是null或者删掉layout这一行，如果使用默认default或者其他样式必须配置额外文件 -->
 
 
-# 李政 (Li&#x30c;, Zhe&#x300;ng) ☑
+# 李政 (Li&#x30c;, Zhe&#x300;ng) 
 
 ## Contacts
 - Email: ilizheng@msn.com
@@ -87,7 +87,7 @@ function tick() {
     second: '2-digit'
   });
   document.getElementById('clock').textContent =
-    isLocal ? `${text}（本地时间）` : text;
+    isLocal ? `${text}（本地时间）` : `${text} ☑`;
 }
 
 async function syncServerTime() {
