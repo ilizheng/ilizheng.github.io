@@ -61,7 +61,7 @@ layout: null
 
 <!-- 添加代码显示当前时间 -->
 <div style="text-align:center; margin-top: 30px;">
-  <p id="clock" style="font-size:22px;">加载中…</p>
+  <p id="clock" style="font-size:22px;">Loading…</p>
 </div>
 
 <script>
