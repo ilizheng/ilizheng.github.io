@@ -61,21 +61,22 @@ layout: null
 
 <!-- 添加代码显示当前时间 -->
 <div style="text-align:center; margin-top: 30px;">
-  <p id="clock" style="font-size:22px;">Loading…</p>
+  <p id="clock" style="font-size:22px;">加载中…</p>
 </div>
 
 <script>
 let baseTime = null;
 let basePerf = null;
+let isLocal = false;
 
 function tick() {
   if (baseTime === null || basePerf === null) {
-    document.getElementById('clock').textContent = "Loading...";
+    document.getElementById('clock').textContent = "同步网络时间中...";
     return;
   }
   const nowMs = baseTime + (performance.now() - basePerf);
   const d = new Date(nowMs);
-  document.getElementById('clock').textContent = d.toLocaleString(undefined, {
+  const text = d.toLocaleString(undefined, {
     hour12: false,
     weekday: 'long',
     year: 'numeric',
@@ -85,23 +86,31 @@ function tick() {
     minute: '2-digit',
     second: '2-digit'
   });
+  document.getElementById('clock').textContent =
+    isLocal ? `${text}（本地时间）` : text;
 }
 
 async function syncServerTime() {
   try {
     const start = performance.now();
-    const resp = await fetch('https://httpbin.org/headers', { cache: 'no-store' });
+    const res = await fetch('https://utctime.app/api/now/Asia/Shanghai', {
+      cache: 'no-store'
+    });
     const end = performance.now();
-    const dateHeader = resp.headers.get('Date');
-    const serverUnix = new Date(dateHeader).getTime();
-    // 粗略假设往返延迟对半分摊
+    const data = await res.json();
+    // utc_iso 是带 Z 的 UTC 时间，解析后由 JS 按本地时区显示
+    const serverUnix = new Date(data.utc_iso).getTime();
+    if (Number.isNaN(serverUnix)) throw new Error('服务器时间解析失败');
     const rtt = end - start;
     const compensated = serverUnix + rtt / 2;
     baseTime = compensated;
     basePerf = end;
+    isLocal = false;
   } catch (e) {
+    console.warn('网络时间同步失败，切换本地时间', e);
     baseTime = Date.now();
     basePerf = performance.now();
+    isLocal = true;
   }
   tick();
 }
