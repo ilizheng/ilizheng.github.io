@@ -61,23 +61,52 @@ layout: null
 
 <!-- 添加代码显示当前时间 -->
 <div style="text-align:center; margin-top: 30px;">
-  <p id="clock" style="font-size:22px;">Loading…</p>
+  <p id="clock" style="font-size:22px;">加载中…</p>
 </div>
 
 <script>
+let baseTime = null;
+let basePerf = null;
+
 function tick() {
-  document.getElementById('clock').textContent =
-    new Date().toLocaleString(undefined, { 
-    hour12: false, 
+  if (baseTime === null || basePerf === null) {
+    document.getElementById('clock').textContent = "同步网络时间中...";
+    return;
+  }
+  const nowMs = baseTime + (performance.now() - basePerf);
+  const d = new Date(nowMs);
+  document.getElementById('clock').textContent = d.toLocaleString(undefined, {
+    hour12: false,
     weekday: 'long',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit'});
+    second: '2-digit'
+  });
 }
-tick();
+
+async function syncServerTime() {
+  try {
+    const start = performance.now();
+    const resp = await fetch('https://httpbin.org/headers', { cache: 'no-store' });
+    const end = performance.now();
+    const dateHeader = resp.headers.get('Date');
+    const serverUnix = new Date(dateHeader).getTime();
+    // 粗略假设往返延迟对半分摊
+    const rtt = end - start;
+    const compensated = serverUnix + rtt / 2;
+    baseTime = compensated;
+    basePerf = end;
+  } catch (e) {
+    baseTime = Date.now();
+    basePerf = performance.now();
+  }
+  tick();
+}
+
+syncServerTime();
 setInterval(tick, 1000);
 </script>
 <!-- 添加代码显示当前时间 end -->
