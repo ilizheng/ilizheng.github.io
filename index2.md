@@ -1,3 +1,10 @@
+---
+# 这是 YAML 注释，本段用于Jekyll 识别 Front Matter 规则
+layout: null
+---
+<!-- 添加显示当前时间代码时添加了上述开头，必须是null或者删掉layout这一行，如果使用默认default或者其他样式必须配置额外文件 -->
+
+
 # 李政 (Li&#x30c;, Zhe&#x300;ng) ☑
 
 ## Contacts
@@ -49,3 +56,20 @@
 * Linear Algebra
 + Advanced Mathematics
 + Mathematical Modeling and Mathematical Experiments
+
+
+
+<!-- 添加代码显示当前时间 -->
+<div style="text-align:center; margin-top: 30px;">
+  <p id="clock" style="font-size:22px;">Loading…</p>
+</div>
+
+<script>
+function tick() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleString('zh-CN', { hour12: false, weekday: 'long'});
+}
+tick();
+setInterval(tick, 1000);
+</script>
+<!-- 添加代码显示当前时间 end -->
