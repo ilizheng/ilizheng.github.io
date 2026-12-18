@@ -93,12 +93,12 @@ function tick() {
 async function syncServerTime() {
   try {
     const start = performance.now();
-    const res = await fetch('https://utctime.app/api/now/Asia/Shanghai', {
+    // 不带时区参数：返回 UTC 绝对时刻，格式化时跟随浏览器本地时区
+    const res = await fetch('https://utctime.app/api/now', {
       cache: 'no-store'
     });
     const end = performance.now();
     const data = await res.json();
-    // utc_iso 是带 Z 的 UTC 时间，解析后由 JS 按本地时区显示
     const serverUnix = new Date(data.utc_iso).getTime();
     if (Number.isNaN(serverUnix)) throw new Error('服务器时间解析失败');
     const rtt = end - start;
